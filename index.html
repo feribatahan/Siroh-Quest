@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d32">
-<title>Sirah & Sejarah Islam Quest V7</title>
+<title>Sirah & Sejarah Islam Quest V8</title>
 <style>
 :root{--g:#123d32;--g2:#205b49;--gold:#cda85b;--bg:#f6f3eb;--ink:#23352e;--muted:#69766f;--line:#e5e0d5;--pale:#edf5ef}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -20,7 +20,7 @@ button,select{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;
 @media(max-width:560px){.panel{padding:14px}.question{font-size:18px}.tab{font-size:13px;padding:9px 10px}}
 </style></head>
 <body>
-<header><div class="brand">FeriBatahan Learning Quest</div><h1>Sirah & Sejarah Islam Quest</h1><p>V7 · Islamic History Explorer — kuis, biografi tokoh, kronologi, dan peta interaktif pusat-pusat sejarah Islam dari masa Nabi hingga Nusantara.</p></header>
+<header><div class="brand">FeriBatahan Learning Quest</div><h1>Sirah & Sejarah Islam Quest</h1><p>V8 · Islamic History Explorer — kuis, biografi tokoh, kronologi, dan peta interaktif pusat-pusat sejarah Islam dari masa Nabi hingga Nusantara.</p></header>
 <main>
 <section class="panel" id="home">
 <h2>Ruang belajar sejarah Islam</h2>
@@ -74,7 +74,7 @@ const $=id=>document.getElementById(id);
 let selected=new Set(),list=[],idx=0,score=0,last=[],pList=[],pIdx=0,pScore=0,lastP=[],dragFrom=null,activeMode='quiz',lastAnswerDist=[0,0,0,0];
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function showOnly(id){['game','peopleGame','timelineGame','result'].forEach(x=>$(x).classList.add('hidden'));$('home').classList.toggle('hidden',id!=='home');if(id!=='home')$(id).classList.remove('hidden')}
-function drawCats(){$('cats').innerHTML=categories.map(c=>`<button class="cat" data-c="${c}"><strong>${c}</strong><small>${bank.filter(q=>q.c===c).length} soal tersedia</small></button>`).join('');document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const c=b.dataset.c;selected.has(c)?selected.delete(c):selected.add(c);b.classList.toggle('on',selected.has(c))});$('bankCount').textContent=`Bank V7: ${bank.length} pertanyaan · ${categories.length} kategori · ${people.length} profil tokoh.`}
+function drawCats(){$('cats').innerHTML=categories.map(c=>`<button class="cat" data-c="${c}"><strong>${c}</strong><small>${bank.filter(q=>q.c===c).length} soal tersedia</small></button>`).join('');document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const c=b.dataset.c;selected.has(c)?selected.delete(c):selected.add(c);b.classList.toggle('on',selected.has(c))});$('bankCount').textContent=`Bank V8: ${bank.length} pertanyaan · ${categories.length} kategori · ${people.length} profil tokoh.`}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeMode=b.dataset.mode;['quizSetup','peopleSetup','timelineSetup','regionsSetup','mapSetup','encySetup'].forEach(x=>$(x).classList.add('hidden'));$(({quiz:'quizSetup',people:'peopleSetup',timeline:'timelineSetup',regions:'regionsSetup',map:'mapSetup',ency:'encySetup'})[activeMode]).classList.remove('hidden')});
 function makeBalancedAnswerSet(questions){
  let positions=[];
@@ -82,7 +82,7 @@ function makeBalancedAnswerSet(questions){
  positions=shuffle(positions);
  lastAnswerDist=[0,0,0,0];
  return questions.map((q,i)=>{
-  const correct=q.o[q.a],wrong=q.o.filter((_,j)=>j!==q.a);
+  const correct=q.o[q.a];let wrong=q.o.filter((_,j)=>j!==q.a);
   wrong=shuffle(wrong);
   const target=positions[i],options=[...wrong];
   options.splice(target,0,correct);
